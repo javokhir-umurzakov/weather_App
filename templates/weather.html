@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ob-havo dasturi</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        h1{
+            margin-top: 80px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-image: url('https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #333;
+        }
+
+        .weather-box, .forecast-box {
+            display: inline-block;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            margin: 10px;
+        }
+
+        img {
+            vertical-align: middle;
+        }
+
+        form input[type="text"] {
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 25px;
+            border: 2px solid #4da6ff;
+            outline: none;
+            width: 200px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        form input[type="text"]:focus {
+            border-color: #0073e6;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+        }
+
+        form button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 25px;
+            border: none;
+            background: linear-gradient(45deg, #4da6ff, #0073e6);
+            color: white;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        form button:hover {
+            background: linear-gradient(45deg, #0073e6, #4da6ff);
+            transform: translateY(-2px);
+            box-shadow: 3px 3px 12px rgba(0,0,0,0.3);
+        }
+
+        .forecast-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="margin-top: 80px;color:white">Ob-havo dasturi</h1>
+
+    <form method="get">
+        <input type="text" name="city" placeholder="Shahar nomi" />
+        <button type="submit">Qidirish</button>
+    </form>
+
+    {% if weather.error %}
+        <p style="color:red;">{{ weather.error }}</p>
+    {% else %}
+        <div class="weather-box">
+            <h2>{{ weather.city }}, {{ weather.country }}</h2>
+            <p><strong>Sana:</strong> {{ weather.date }}</p>
+            <p><strong>Vaqt:</strong> {{ weather.time }}</p>
+            <img src="https:{{ weather.icon }}" alt="icon">
+            <p><strong>Harorat:</strong> {{ weather.temperature }} °C</p>
+            <p><strong>Holat:</strong> {{ weather.condition }}</p>
+            <p><strong>Namlik:</strong> {{ weather.humidity }}%</p>
+            <p><strong>Shamol:</strong> {{ weather.wind_kph }} kph</p>
+        </div>
+
+        <h2>7 kunlik prognoz</h2>
+        <div class="forecast-container">
+            {% for day in weather.weekly_forecast %}
+                <div class="forecast-box">
+                    <h4>{{ day.date }}</h4>
+                    <img src="https:{{ day.icon }}" alt="icon">
+                    <p>{{ day.condition }}</p>
+                    <p>Max: {{ day.max_temp }} °C</p>
+                    <p>Min: {{ day.min_temp }} °C</p>
+                    <p>Namlik: {{ day.avg_humidity }}%</p>
+                    <p>Shamol: {{ day.max_wind }} kph</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</body>
+</html>
